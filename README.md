@@ -174,9 +174,9 @@ It uses Flask and SQLite, with dependencies listed in requirements.txt.
 
 11.Our team
 
-- Ruhi Farha
-- Abhigna Mansani
-- Reddy kiranmayi
+- Ruhi Farha https://github.com/ruhifarha
+- Abhigna Mansani https://github.com/abhignamansani-tech
+- Reddy kiranmayi https://github.com/rkiranmayisai
 - Vakiti Nischitha https://github.com/nischithareddy04
 - 
 
