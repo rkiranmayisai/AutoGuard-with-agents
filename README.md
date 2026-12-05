@@ -41,16 +41,6 @@ Database
 AI Integration
 
 - Google Gemini API
-- Groq API
-- Llama models
-
-Document Processing
-
-- PDF
-- CSV
-- XLSX
-- PNG
-- JPG
 
 4. Main Features
 
@@ -100,7 +90,6 @@ AutoGuard contains three specialized financial agents.
 The application uses SQLite.
 
 Main database tables:
-
 - subscriptions – Stores subscription information.
 - payments – Stores payment records.
 - uploaded_files – Stores uploaded document information.
@@ -113,7 +102,6 @@ The application uses REST APIs developed with Express.js for communication betwe
 External AI integrations include:
 
 - Google Gemini API
-- Groq API
 
 Valid API keys must be configured through environment variables for external AI services to work.
 
