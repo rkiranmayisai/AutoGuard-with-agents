@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AutoGuard — Smart Subscription &amp; Auto-Pay Tracker</title>
+    <meta
+      name="description"
+      content="Track active subscriptions, monitor upcoming auto-pay dates, extract billing statements, and get AI-powered spending insights in AutoGuard."
+    />
+    <meta property="og:title" content="AutoGuard — Smart Subscription &amp; Auto-Pay Tracker" />
+    <meta
+      property="og:description"
+      content="Track active subscriptions, monitor upcoming auto-pay dates, extract billing statements, and get AI-powered spending insights."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./src/style.css" />
+    <script type="importmap">
+      {
+        "imports": {
+          "lucide": "https://esm.sh/lucide@1.87.0",
+          "chart.js/auto": "https://esm.sh/chart.js@4.6.2/auto",
+          "three": "https://esm.sh/three@0.187.0",
+          "three/addons/": "https://esm.sh/three@0.187.0/examples/jsm/"
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <!-- Landing View -->
+    <div id="landingView" class="landing-shell">
+      <header class="landing-topbar">
+        <a href="#top" class="brand-wordmark" onclick="showLanding(event)">
+          <span class="brand-shield" aria-hidden="true"><i data-lucide="shield-check"></i></span>
+          <span>Auto<span class="brand-accent">Guard</span></span>
+        </a>
+        <nav class="landing-nav" aria-label="Landing sections">
+          <a href="#features">Features</a>
+          <a href="#agentsOverview">AI Agents</a>
+          <a href="#analyticsPreview">Analytics</a>
+          <a href="#security">Security</a>
+        </nav>
+        <div class="topbar-cta">
+          <button type="button" class="primary" onclick="enterDashboard('Dashboard')">Open Dashboard</button>
+        </div>
+      </header>
+
+      <main id="top" class="landing-main">
+        <section class="hero-section">
+          <div class="hero-copy">
+            <p class="hero-kicker">Personal Subscription &amp; Auto-Pay Control</p>
+            <h1>Keep every recurring payment visible before it renews</h1>
+            <p class="hero-lead">
+              AutoGuard tracks your active subscriptions, flags upcoming and overdue billing dates, extracts line items from uploaded statements, and analyzes recurring spend with three dedicated AI agents.
+            </p>
+            <div class="hero-actions">
+              <button type="button" class="primary" onclick="enterDashboard('Dashboard')">Get Started</button>
+              <a href="#features" class="secondary-link">Explore Features</a>
+              <button type="button" class="theme-toggle" id="landingThemeToggle" onclick="toggleTheme()" aria-label="Switch theme">
+                Light mode
+              </button>
+            </div>
+            <div class="hero-metrics" id="landingMetrics">
+              <div class="metric-item">
+                <small>Tracked Subscriptions</small>
+                <strong class="tabular-nums" id="heroActiveCount">7</strong>
+              </div>
+              <div class="metric-item">
+                <small>Monthly Recurring Estimate</small>
+                <strong class="tabular-nums" id="heroMonthlyEst">₹3,670</strong>
+              </div>
+              <div class="metric-item">
+                <small>AI Agents Active</small>
+                <strong class="tabular-nums">3 Agents</strong>
+              </div>
+            </div>
+          </div>
+
+          <div class="hero-visual-wrap" aria-label="Interactive 3D subscription apps visualization">
+            <div id="hero3dMount" class="hero-3d-canvas"></div>
+            <div id="hero3dFallback" class="hero-3d-fallback" hidden>
+              <div class="fallback-card"><strong>Netflix</strong><span>Streaming</span></div>
+              <div class="fallback-card"><strong>Spotify</strong><span>Music</span></div>
+              <div class="fallback-card"><strong>ChatGPT</strong><span>AI Assistant</span></div>
+              <div class="fallback-card"><strong>YouTube</strong><span>Video</span></div>
+              <div class="fallback-card"><strong>Canva</strong><span>Design</span></div>
+              <div class="fallback-card"><strong>Google One</strong><span>Cloud</span></div>
+              <div class="fallback-card"><strong>Prime</strong><span>Membership</span></div>
+              <div class="fallback-card"><strong>Figma</strong><span>UI Design</span></div>
+            </div>
+          </div>
+        </section>
+
+        <section id="features" class="landing-section">
+          <div class="section-header">
+            <p class="section-kicker">Core Capabilities</p>
+            <h2>Built for transparent recurring expense management</h2>
+          </div>
+          <div class="bento-grid">
+            <article class="bento-card bento-wide">
+              <h3>01. Full Subscription Lifecycle</h3>
+              <p>
+                Add, edit, search, filter, mark as paid, archive, or cancel subscription records. Every change persists in SQLite and automatically advances the next renewal date when a payment is logged.
+              </p>
+              <button type="button" class="text-btn" onclick="enterDashboard('Subscriptions')">Manage Subscriptions</button>
+            </article>
+            <article class="bento-card">
+              <h3>02. Renewal &amp; Overdue Alerts</h3>
+              <p>
+                Customizable 1 to 14 day lead reminders highlight payments due today, within 3 days, within 7 days, or past due.
+              </p>
+              <button type="button" class="text-btn" onclick="enterDashboard('Upcoming Payments')">View Reminders</button>
+            </article>
+            <article class="bento-card">
+              <h3>03. Statement Upload &amp; Review</h3>
+              <p>
+                Upload PDF, CSV, XLSX, PNG, or JPG bills. AutoGuard extracts candidate items and presents a confirmation screen before saving anything.
+              </p>
+              <button type="button" class="text-btn" onclick="enterDashboard('File Uploads')">Upload Documents</button>
+            </article>
+            <article class="bento-card bento-wide" id="analyticsPreview">
+              <h3>04. Honest Analytics &amp; Chart.js Views</h3>
+              <p>
+                Five interactive charts separate estimated recurring projections from actual recorded payment history—never fabricating historical spending data.
+              </p>
+              <button type="button" class="text-btn" onclick="enterDashboard('Analytics')">Explore Analytics</button>
+            </article>
+          </div>
+        </section>
+
+        <section id="agentsOverview" class="landing-section">
+          <div class="section-header">
+            <p class="section-kicker">Specialized Intelligence</p>
+            <h2>Three focused AI agents + live data assistant</h2>
+          </div>
+          <div class="agents-preview-grid">
+            <article class="landing-agent-card">
+              <div class="agent-icon-box" aria-hidden="true"><i data-lucide="bell-ring"></i></div>
+              <h3>Subscription Monitoring Agent</h3>
+              <p>Tracks overdue payments, due-today renewals, 3-day and 7-day windows, and inactive records directly from SQLite.</p>
+            </article>
+            <article class="landing-agent-card">
+              <div class="agent-icon-box" aria-hidden="true"><i data-lucide="bar-chart-3"></i></div>
+              <h3>Spending Analysis Agent</h3>
+              <p>Computes monthly and yearly recurring equivalents, category totals, budget threshold checks, and actual payment deltas.</p>
+            </article>
+            <article class="landing-agent-card">
+              <div class="agent-icon-box" aria-hidden="true"><i data-lucide="piggy-bank"></i></div>
+              <h3>Financial Recommendation Agent</h3>
+              <p>Flags overlapping categories, high-cost plans, and monthly billing cycles worth reviewing for potential savings.</p>
+            </article>
+          </div>
+          <div class="section-cta-row">
+            <button type="button" class="primary" onclick="enterDashboard('AI Agents')">Inspect Live Agent Insights</button>
+            <button type="button" class="secondary" onclick="enterDashboard('AI Chatbot')">Ask the AI Assistant</button>
+          </div>
+        </section>
+
+        <section id="security" class="landing-section security-band">
+          <div class="section-header">
+            <p class="section-kicker">Architecture &amp; Trust</p>
+            <h2>Private storage and clear financial boundaries</h2>
+          </div>
+          <div class="benefits-grid">
+            <div class="benefit-item">
+              <h4>Local SQLite Persistence</h4>
+              <p>Subscriptions, payment history, and uploaded file metadata remain stored in a structured relational SQLite database.</p>
+            </div>
+            <div class="benefit-item">
+              <h4>Validated Private Uploads</h4>
+              <p>Documents are validated by extension, MIME type, and size, stored outside public static routes, and downloaded safely.</p>
+            </div>
+            <div class="benefit-item">
+              <h4>Server-Side AI Keys</h4>
+              <p>API keys stay strictly in backend environment variables and never appear in browser scripts or HTML.</p>
+            </div>
+            <div class="benefit-item">
+              <h4>Record Tracking Only</h4>
+              <p>AutoGuard tracks your billing records and reminders without initiating unauthorized bank auto-debits or external cancellations.</p>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer class="landing-footer">
+        <div class="footer-brand">
+          <strong>AutoGuard</strong>
+          <span>Personal Subscription &amp; Auto-Pay Tracker</span>
+        </div>
+        <div class="footer-links">
+          <button type="button" class="link-plain" onclick="enterDashboard('Dashboard')">Dashboard</button>
+          <button type="button" class="link-plain" onclick="enterDashboard('Analytics')">Analytics</button>
+          <button type="button" class="link-plain" onclick="enterDashboard('AI Chatbot')">AI Chatbot</button>
+          <a href="/api/export-zip" download="autoguard-flask.zip" class="link-plain">Download ZIP</a>
+        </div>
+      </footer>
+    </div>
+
+    <!-- Workspace View (Preserving AutoGuard Sidebar + Header + Main Architecture) -->
+    <div id="workspaceView" class="workspace-shell" hidden>
+      <aside aria-label="Sidebar navigation">
+        <div class="aside-top">
+          <button type="button" class="brand-aside-btn" onclick="showLanding()" title="Return to AutoGuard home">
+            <h2><i data-lucide="shield-check" class="brand-svg"></i> Auto<span>Guard</span></h2>
+          </button>
+          <button type="button" class="mobile-nav-toggle" onclick="toggleMobileNav()" aria-label="Toggle navigation menu">
+            <i data-lucide="menu"></i>
+          </button>
+        </div>
+        <nav id="sidebarNav">
+          <button type="button" data-page="Dashboard"><i data-lucide="layout-dashboard"></i><span>Dashboard</span></button>
+          <button type="button" data-page="Subscriptions"><i data-lucide="layers"></i><span>My Subscriptions</span></button>
+          <button type="button" data-page="Upcoming Payments"><i data-lucide="clock-3"></i><span>Upcoming Payments</span></button>
+          <button type="button" data-page="Payment History"><i data-lucide="history"></i><span>Payment History</span></button>
+          <button type="button" data-page="File Uploads"><i data-lucide="file-up"></i><span>File Uploads</span></button>
+          <button type="button" data-page="AI Agents"><i data-lucide="bot"></i><span>AI Agents</span></button>
+          <button type="button" data-page="AI Chatbot"><i data-lucide="message-square-text"></i><span>AI Chatbot</span></button>
+          <button type="button" data-page="Analytics"><i data-lucide="pie-chart"></i><span>Analytics</span></button>
+          <button type="button" data-page="Cancelled"><i data-lucide="ban"></i><span>Cancelled</span></button>
+          <button type="button" data-page="Settings"><i data-lucide="settings"></i><span>Settings</span></button>
+        </nav>
+        <div class="aside-profile">
+          <p class="muted">PERSONAL FINANCE</p>
+          <p class="profile-name">Alex Morgan · Personal</p>
+          <button type="button" class="secondary aside-home-btn" onclick="showLanding()">Landing Overview</button>
+        </div>
+      </aside>
+
+      <main>
+        <header>
+          <div>
+            <small>PERSONAL FINANCE</small>
+            <h1 id="title">Dashboard</h1>
+          </div>
+          <div class="header-actions">
+            <button type="button" class="theme-toggle" id="themeToggle" onclick="toggleTheme()" aria-label="Switch theme">
+              Light mode
+            </button>
+            <button type="button" class="add" onclick="openForm()">+ Add subscription</button>
+          </div>
+        </header>
+
+        <div id="alertArea" aria-live="polite"></div>
+        <div id="app"></div>
+      </main>
+    </div>
+
+    <div id="modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="modalHeading">
+      <div class="dialog">
+        <button type="button" class="close" onclick="closeForm()" aria-label="Close modal">&times;</button>
+        <div id="formArea"></div>
+      </div>
+    </div>
+
+    <div id="toast" role="status" aria-live="polite"></div>
+    <script type="module" src="./src/app.js"></script>
+  </body>
+</html>
